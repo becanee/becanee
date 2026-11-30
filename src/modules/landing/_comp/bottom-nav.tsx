@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useLenis } from "lenis/react";
 import { House } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotionSafe } from "@/hooks/use-reduced-motion";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { useSectionSpy } from "@/hooks/use-section-spy";
 import { HOME_NAV, NAV_SECTIONS, SECTION_IDS } from "@/lib/sections";
 
@@ -24,10 +24,11 @@ const REVEAL_AT = 640;
 
 export function BottomNav() {
   const reduce = useReducedMotionSafe();
-  const lenis = useLenis();
   const [shown, setShown] = useState(false);
   const activeId = useSectionSpy({ ids: SECTION_IDS, offset: 72 });
   const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  // Same scrolling logic the hero's action buttons use.
+  const { goTo, goHome } = useSectionScroll();
 
   useEffect(() => {
     const onScroll = () => setShown(window.scrollY > REVEAL_AT);
@@ -35,29 +36,6 @@ export function BottomNav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const goTo = (id: string) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -32, duration: 1 });
-    } else {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  /**
-   * Home always scrolls back to the top, which is where the hero sits. The hero
-   * has no id of its own (`SECTIONS` deliberately omits it), so this goes to 0
-   * rather than to an element, and it works from any scroll position.
-   */
-  const goHome = () => {
-    if (lenis) {
-      lenis.scrollTo(0, { duration: 1 });
-    } else {
-      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    }
-  };
 
   return (
     <nav

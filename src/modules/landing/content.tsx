@@ -25,18 +25,27 @@ export const IDENTITY = {
   locationShort: "Jakarta, ID",
   locationLink: "https://www.google.com/maps/place/Jakarta",
   /**
-   * The headline is the Vexl acrostic, three letters, six words:
+   * The headline is the Vexl acrostic. The letters that spell the brand are
+   * the ones colored: V in "Velocity", "Ex" in "Execution", and L in "Logic".
+   * That is the only place the accent color appears in the hero type, which is
+   * what keeps it reading as a signature rather than as decoration.
    *
    *   V  Velocity    the pace a product reaches the market
    *   EX Execution   the work is built and shipped, not left as a prototype
    *   L  Logic       the system underneath, built for the long run
    *
-   * "engineered" and "lasts" come from the same source: the engineering
-   * standard, and the long-term solutions the Lab half is meant to produce.
-   * Six words is a hard limit, so every word after the first two is load
-   * bearing and none is filler.
+   * `brandSpans` gives the [start, end) ranges inside each line, because a
+   * line can hold more than one: the first line holds V and Ex. Deriving the
+   * spans by letter matching instead would color every later "e" or "l" too.
    */
-  headline: ["Velocity, Execution, Engineered", "Logic that lasts."],
+  headline: ["Velocity, Execution", "Logic that lasts."],
+  brandSpans: [
+    [
+      [0, 1],
+      [10, 12],
+    ],
+    [[0, 1]],
+  ] as const,
   signature: "Rama Aditya",
 } as const;
 
@@ -44,7 +53,7 @@ export const IDENTITY = {
 export const NOW = {
   current: {
     before: "Currently Software Engineer at ",
-    link: { label: "SDM Resource & Payroll", href: "#!" },
+    link: { label: "SDM Resource & Payroll Indonesia Company", href: "#!" },
     after: ".",
   },
   previous: {
@@ -76,11 +85,16 @@ export const REACH = {
   after: ".",
 } as const;
 
+/**
+ * The hero's two actions. `target` is a DOM id, not an `href`: the page scrolls
+ * to it instead of navigating to a hash, so the URL stays `/`. The ids must
+ * match real sections (`side-work`, `experience`).
+ */
 export const HERO_ACTIONS = {
-  primary: { label: "View work", href: "#side-work" },
+  primary: { label: "View work", target: "side-work" },
   secondary: {
     label: "Experience",
-    href: "#experience",
+    target: "experience",
   },
 } as const;
 

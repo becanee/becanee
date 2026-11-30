@@ -11,6 +11,7 @@ import {
   ImageViewerThumbnail,
 } from "@/components/motion/morphing-lightbox";
 import { useReducedMotionSafe } from "@/hooks/use-reduced-motion";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { HERO_ACTIONS, IDENTITY, INTRO, NOW, REACH } from "../content";
 import { SIGNATURE } from "../signature";
 
@@ -117,6 +118,7 @@ const SECOND_LINE = toUnits(STAND_SECOND, FIRST_LINE.nextIndex);
 export function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotionSafe();
+  const { goTo } = useSectionScroll();
   const { scrollY } = useScroll();
 
   const blur = useTransform(scrollY, [0, 560], [0, 11], { clamp: true });
@@ -325,29 +327,37 @@ export function Hero() {
                           delay: HEADLINE_DELAY * 0.5,
                           ease: EASE_SOFT,
                         }}
-                        className="pointer-events-none absolute -left-4 -top-[15px] font-display text-[40px] leading-none not-italic text-accent"
+                        className="pointer-events-none absolute -left-4 -top-[15px] ml-1.5 my-[0.5rem] font-display text-[40px] leading-none not-italic text-accent"
                         style={{ transformOrigin: "left bottom" }}
                       >
                         &ldquo;
                       </motion.span>
                     ) : null}
-                    {Array.from(line).map((char, charIndex) => (
-                      <motion.span
-                        key={`${lineIndex}-${charIndex}`}
-                        initial={
-                          reduce ? false : { opacity: 0, filter: "blur(12px)", y: 10 }
-                        }
-                        animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-                        transition={{
-                          duration: CHAR_DURATION,
-                          delay: HEADLINE_DELAY + CHAR_STAGGER * (offset + charIndex),
-                          ease: EASE_CHAR,
-                        }}
-                        className="inline-block whitespace-pre will-change-[transform,filter]"
-                      >
-                        {char}
-                      </motion.span>
-                    ))}
+                    {Array.from(line).map((char, charIndex) => {
+                      const isBrand = IDENTITY.brandSpans[lineIndex].some(
+                        ([from, to]) => charIndex >= from && charIndex < to,
+                      );
+                      return (
+                        <motion.span
+                          key={`${lineIndex}-${charIndex}`}
+                          initial={
+                            reduce ? false : { opacity: 0, filter: "blur(12px)", y: 10 }
+                          }
+                          animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+                          transition={{
+                            duration: CHAR_DURATION,
+                            delay: HEADLINE_DELAY + CHAR_STAGGER * (offset + charIndex),
+                            ease: EASE_CHAR,
+                          }}
+                          className={[
+                            "inline-block whitespace-pre will-change-[transform,filter]",
+                            isBrand ? "text-accent" : "",
+                          ].join(" ")}
+                        >
+                          {char}
+                        </motion.span>
+                      );
+                    })}
                     {isLast ? (
                       <motion.span
                         aria-hidden
@@ -449,18 +459,32 @@ export function Hero() {
             transition={{ duration: BLOCK_DURATION, ease: EASE_SOFT }}
             className="mt-6 flex items-center gap-3"
           >
-            <a
-              href={HERO_ACTIONS.primary.href}
+            {/*
+              Buttons, not anchors. These used to be `<a href="#side-work">`,
+              which changed the address bar and left a hash in the history, so
+              a reload landed mid-page and the back button walked through
+              scroll positions. `useSectionScroll` instead takes the same
+              `target` the bottom nav uses and scrolls to it, leaving the route
+              at `/`.
+
+              They stay real `<button>`s for the same reason the nav items are:
+              the action is a scroll, not navigation to another document, and a
+              button is what a keyboard and a screen reader expect for it.
+            */}
+            <button
+              type="button"
+              onClick={() => goTo(HERO_ACTIONS.primary.target)}
               className="inline-flex h-9 items-center rounded-full bg-heading px-5 text-[13px] font-medium text-bg transition-opacity duration-200 hover:opacity-90"
             >
               {HERO_ACTIONS.primary.label}
-            </a>
-            <a
-              href={HERO_ACTIONS.secondary.href}
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(HERO_ACTIONS.secondary.target)}
               className="inline-flex h-9 items-center rounded-full bg-btn px-5 text-[13px] font-medium text-heading transition-colors duration-200 hover:bg-btn-hover"
             >
               {HERO_ACTIONS.secondary.label}
-            </a>
+            </button>
           </motion.div>
         </div>
       </motion.div>
