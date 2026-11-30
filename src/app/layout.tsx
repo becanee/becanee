@@ -45,17 +45,17 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Rama Aditya — Software Engineer",
+  title: "Vexl — Software Engineer with 7+ years of experience",
   description:
     "Moving payroll systems forward (professionally). Software engineer in Jakarta, building payroll, HR, and performance software at Klola Indonesia since 2021.",
-  applicationName: "Rama Aditya",
+  applicationName: "Vexl",
   metadataBase: new URL("https://vexl.dev"),
   openGraph: {
-    title: "Rama Aditya — Software Engineer",
+    title: "Vexl — Software Engineer with 7+ years of experience",
     description:
       "Software engineer in Jakarta, building payroll, HR, and performance software at Klola Indonesia since 2021.",
     url: "https://vexl.dev",
-    siteName: "Rama Aditya",
+    siteName: "Vexl",
     locale: "en_US",
     type: "website",
   },
