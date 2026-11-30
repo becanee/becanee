@@ -2,6 +2,14 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { ThemedGlyphMatrix } from "@/components/motion/glyph-matrix";
+import {
+  ImageViewer,
+  ImageViewerClose,
+  ImageViewerContent,
+  ImageViewerCounter,
+  ImageViewerThumbnail,
+} from "@/components/motion/morphing-lightbox";
 import { useReducedMotionSafe } from "@/hooks/use-reduced-motion";
 import { HERO_ACTIONS, IDENTITY, INTRO, NOW, REACH } from "../content";
 import { SIGNATURE } from "../signature";
@@ -136,54 +144,193 @@ export function Hero() {
       ref={ref}
       className="pointer-events-none sticky top-0 z-0 flex h-screen items-center"
     >
+      {/*
+        The backdrop. A glyph matrix fills the cover behind the measure, below
+        the scroll-blur layer so it fades with everything else as the panel
+        climbs over it.
+
+        It is masked twice: a radial fade keeps the centre (where the type
+        sits) quiet, and a vertical fade drops it off at the bottom. Both are
+        CSS masks rather than the component's own `fadeBottom`, so the effect
+        survives theme changes without re-rendering the canvas.
+
+        It is inside the hero's `pointer-events-none` wrapper and the component
+        is `aria-hidden`, so it adds neither a click target nor screen-reader
+        noise.
+      */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,transparent_0%,black_55%),linear-gradient(to_bottom,black_40%,transparent_100%)] [mask-composite:intersect]"
+      >
+        <ThemedGlyphMatrix
+          cellSize={16}
+          mutationRate={0.02}
+          interval={110}
+          fadeBottom={0}
+        />
+      </div>
+
       <motion.div
         style={reduce ? undefined : { filter, opacity, scale }}
         className="col-measure"
       >
         <div className="pointer-events-auto flex flex-col">
-          {/* The mark. Each glyph is stroked on in turn, and the fill rises
-              underneath once its line is most of the way drawn (80% of the
-              stroke duration), so the word never sits as bare outlines. */}
-          <svg
-            role="img"
-            aria-label={IDENTITY.signature}
-            viewBox={SIGNATURE.viewBox}
-            className="w-[68px] text-signature"
-            style={{ overflow: "visible" }}
-          >
-            {SIGNATURE.paths.map((d, index) => (
-              <motion.path
-                key={index}
-                d={d}
-                fill="currentColor"
-                stroke="currentColor"
-                strokeWidth={0.5}
-                initial={reduce ? false : { pathLength: 0, fillOpacity: 0 }}
-                animate={{ pathLength: 1, fillOpacity: 1 }}
-                transition={{
-                  pathLength: {
-                    duration: 1.5,
-                    delay: 0.05 * index,
-                    ease: "easeInOut",
+          {/* The signature and the small avatar share one baseline row: the
+              signature (155px wide, 22.4 units tall) and a 36px portrait. The
+              row is `items-end` so the avatar's base lines up with the
+              signature's base rather than its optical centre, which is where a
+              handwritten mark actually sits.
+
+              `overflow-visible` stays on the svg for the descender on "y", and
+              the row does not clip it. */}
+          <div className="flex items-end gap-3">
+            {/* The mark. Each glyph is stroked on in turn, and the fill rises
+                underneath once its line is most of the way drawn (80% of the
+                stroke duration), so the word never sits as bare outlines.
+
+                The width keeps the old mark's pixel scale: "rama" was 47 units
+                in 68px, about 1.45px per unit. "Rama Aditya" is 107.22 units,
+                so 155px holds the same scale instead of squashing the longer
+                name. */}
+            <svg
+              role="img"
+              aria-label={IDENTITY.signature}
+              viewBox={SIGNATURE.viewBox}
+              className="h-auto w-[155px] max-w-full text-signature"
+              style={{ overflow: "visible" }}
+            >
+              {SIGNATURE.paths.map((d, index) => (
+                <motion.path
+                  key={index}
+                  d={d}
+                  fill="currentColor"
+                  stroke="currentColor"
+                  strokeWidth={0.5}
+                  initial={reduce ? false : { pathLength: 0, fillOpacity: 0 }}
+                  animate={{ pathLength: 1, fillOpacity: 1 }}
+                  transition={{
+                    pathLength: {
+                      duration: 1.5,
+                      delay: 0.05 * index,
+                      ease: "easeInOut",
+                    },
+                    fillOpacity: {
+                      duration: 0.5,
+                      delay: 0.05 * index + 1.2,
+                    },
+                  }}
+                />
+              ))}
+            </svg>
+
+            {/*
+              The avatar. It only drifts: a slow vertical loop with a sine ease,
+              so it reads as weightless rather than as a repeat.
+
+              No rotation. An earlier version spun the frame to show that the
+              mark was alive, and at 36px a turning face reads as a spinner, not
+              as depth. A plain vertical drift is the whole effect.
+
+              The path is signed (0 to -4px to 0 to 4px) and symmetric, so the
+              turnaround at each end is smooth rather than clipped.
+
+              Clicking it opens the portrait in a lightbox. The `motion.div`
+              carries the float and the thumbnail button carries the layout
+              morph, because the lightbox animates its own `motion.img` between
+              the two positions and a transform on the same element would fight
+              that. The float ring is therefore a sibling the morph leaves
+              behind.
+
+              The image is `aria-hidden` inside the button: the thumbnail's own
+              labelled button supplies the accessible name, and the portrait
+              beside a signature that already says "Rama Aditya" adds nothing
+              for a screen reader to announce twice.
+            */}
+            <motion.div
+              className="mb-0.5 flex h-9 w-9 shrink-0 items-center justify-center"
+              initial={reduce ? false : { y: 0 }}
+              animate={reduce ? undefined : { y: [0, -4, 0, 4, 0] }}
+              transition={
+                reduce
+                  ? undefined
+                  : { duration: 4.6, repeat: Infinity, ease: "easeInOut" }
+              }
+            >
+              <ImageViewer
+                images={[
+                  {
+                    id: "portrait",
+                    src: "/me.jpeg",
+                    alt: "Rama Aditya",
+                    width: 992,
+                    height: 1056,
                   },
-                  fillOpacity: {
-                    duration: 0.5,
-                    delay: 0.05 * index + 1.2,
-                  },
-                }}
-              />
-            ))}
-          </svg>
+                ]}
+                label="Portrait"
+                renderCaption={() => null}
+              >
+                <ImageViewerThumbnail
+                  imageId="portrait"
+                  className="h-9 w-9 rounded-full border border-line bg-transparent"
+                  imageClassName="h-9 w-9 rounded-full object-cover"
+                />
+                <ImageViewerContent
+                  header={
+                    <>
+                      <ImageViewerCounter />
+                      <ImageViewerClose />
+                    </>
+                  }
+                />
+              </ImageViewer>
+            </motion.div>
+          </div>
 
           <div className="mt-8 text-[14px] leading-[24px] font-[450] text-faint">
-            <h1 className="text-[28px] font-medium leading-[32px] tracking-[-0.8px] text-heading">
+            {/*
+              The headline reads as a credo, so it is set as a quotation: a
+              hanging opening mark in the blue accent, the sentence itself in
+              italic, and a closing mark that fades in after the last
+              character lands.
+
+              The marks come from Instrument Serif, the face this project loads
+              for display type, which gives them a thinner stroke than Inter's
+              italic quotes and keeps them reading as decoration rather than
+              punctuation the reader has to parse. They are aria-hidden and
+              `not-italic`, because the surrounding h1 is italic and the marks
+              are already slanted by their own face.
+
+              The opening mark is absolutely positioned so it hangs in the
+              measure's gutter instead of pushing the first word right; the
+              closing mark is inline so it trails the final word wherever the
+              line wraps.
+            */}
+            <h1 className="text-[28px] font-medium italic leading-[32px] tracking-[-0.8px] text-heading">
               {IDENTITY.headline.map((line, lineIndex) => {
                 const offset =
                   lineIndex === 0
                     ? 0
                     : IDENTITY.headline[0].length;
+                const isLast = lineIndex === IDENTITY.headline.length - 1;
+
                 return (
-                  <span key={line} className="block">
+                  <span key={line} className="relative block">
+                    {lineIndex === 0 ? (
+                      <motion.span
+                        aria-hidden
+                        initial={reduce ? false : { opacity: 0, scale: 0.7 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{
+                          duration: 0.5,
+                          delay: HEADLINE_DELAY * 0.5,
+                          ease: EASE_SOFT,
+                        }}
+                        className="pointer-events-none absolute -left-4 -top-[15px] font-display text-[40px] leading-none not-italic text-accent"
+                        style={{ transformOrigin: "left bottom" }}
+                      >
+                        &ldquo;
+                      </motion.span>
+                    ) : null}
                     {Array.from(line).map((char, charIndex) => (
                       <motion.span
                         key={`${lineIndex}-${charIndex}`}
@@ -201,6 +348,23 @@ export function Hero() {
                         {char}
                       </motion.span>
                     ))}
+                    {isLast ? (
+                      <motion.span
+                        aria-hidden
+                        initial={reduce ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{
+                          duration: 0.4,
+                          delay:
+                            HEADLINE_DELAY +
+                            CHAR_STAGGER * (offset + line.length),
+                          ease: EASE_CHAR,
+                        }}
+                        className="ml-0.5 inline-block font-display text-[28px] leading-none not-italic text-accent"
+                      >
+                        &rdquo;
+                      </motion.span>
+                    ) : null}
                   </span>
                 );
               })}
@@ -266,7 +430,7 @@ export function Hero() {
               >
                 {REACH.telegram.label}
               </a>
-              {REACH.and}
+              {/* {REACH.and}
               <a
                 href={REACH.whatsapp.href}
                 target="_blank"
@@ -275,7 +439,7 @@ export function Hero() {
               >
                 {REACH.whatsapp.label}
               </a>
-              {REACH.after}
+              {REACH.after} */}
             </p>
           </motion.div>
 

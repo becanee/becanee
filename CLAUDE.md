@@ -68,3 +68,24 @@ Class merging uses the `cn` package (compiled clsx+tailwind-merge), imported dir
 - Comments explain *why* and cite the measured reference behaviour; match that density and voice when editing. Many numbers (durations, delays, blurs) were measured from the live reference — change them only with a reason.
 - Anchors to external sites carry `target="_blank" rel="noopener noreferrer"`.
 - Accessibility patterns already in place: `aria-labelledby` on sections, `aria-expanded`/`aria-controls` + `inert` on the Recognition drawer, `aria-current` on the active nav item, focus-visible rings. Preserve them.
+
+## SEO, structured data, and crawler access
+
+Every SEO surface is a Next file convention under `src/app/`, not static files in `public/`. There is no `favicon.ico`; the icon and share card are generated.
+
+| Path | File | Notes |
+| --- | --- | --- |
+| `robots.txt` | `src/app/robots.ts` | Names every AI/search crawler with `Allow: /` explicitly. Policy: this site wants to be cited, so do not add a `Disallow` for a crawler without a stated reason. |
+| `sitemap.xml` | `src/app/sitemap.ts` | One entry. `lastModified` is a hardcoded date; bump it when copy changes. |
+| `llms.txt` | `src/app/llms.txt/route.ts` | Hand-written `BODY` string. It duplicates facts from `content.tsx`; **update both together** or it becomes a stale second source of truth. |
+| `manifest.webmanifest` | `src/app/manifest.ts` | |
+| `opengraph-image`, `icon`, `apple-icon` | `src/app/*.tsx` + `next/og` | `ImageResponse`. Palette values are copied from `globals.css` because these routes cannot read CSS variables. |
+| JSON-LD | `src/app/json-ld.tsx` | Rendered in `<body>` of the layout. `Organization` (Vexl) + `Person` (Rama Aditya) + `ProfilePage`, cross-linked by `@id`. Facts come from `content.tsx`. |
+
+Two invariants here:
+
+- **`SITE_URL` is duplicated** in `layout.tsx`, `robots.ts`, `sitemap.ts`, `json-ld.tsx`, and `llms.txt/route.ts` (each file declares its own). Change all of them together. `metadataBase` in the layout is what makes relative OG image paths absolute.
+- **No em dashes** in any metadata, JSON-LD, sitemap, or `llms.txt` text (antislop R-02). `grep -rn "—" src` must stay clean.
+
+The attributions: `title` uses a `%s | Vexl` template, `openGraph.type` is `profile` (not `website`), and `alternates.canonical` is set. Next appends a content hash query to `og:image` and the icon links on its own; that is expected and not something to "fix".
+

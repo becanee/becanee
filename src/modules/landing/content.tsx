@@ -2,9 +2,13 @@
  * Landing page copy, in the reference's structure.
  *
  * Every string is the owner's own data. Nothing is copied from the reference
- * except the shape of the prose ("Moving Rectangles around (professionally)."
- * becomes "Moving payroll forward (professionally)."), because the reference's
- * own names and links belong to another person.
+ * except the shape of the prose: a plain statement of the trade with a deadpan
+ * "(professionally)." after it. The reference's own names and links belong to
+ * another person.
+ *
+ * The positioning is software engineer, seven years in, not a single employer's
+ * domain. The page already states the current job and the since-2019 track in
+ * `NOW`, so the intro names the craft and the stack instead of repeating them.
  *
  * Rules kept: no em dashes (antislop R-02), no marketing vocabulary (R-16), no
  * number, name, date or credential that is not in the source data (R-17,
@@ -21,19 +25,26 @@ export const IDENTITY = {
   locationShort: "Jakarta, ID",
   locationLink: "https://www.google.com/maps/place/Jakarta",
   /**
-   * The reference's headline is a self-aware joke about the job as a designer.
-   * The equivalent here is a joke about the job as a payroll engineer, which is
-   * what the Work section below proves.
+   * The headline is the Vexl acrostic, three letters, six words:
+   *
+   *   V  Velocity    the pace a product reaches the market
+   *   EX Execution   the work is built and shipped, not left as a prototype
+   *   L  Logic       the system underneath, built for the long run
+   *
+   * "engineered" and "lasts" come from the same source: the engineering
+   * standard, and the long-term solutions the Lab half is meant to produce.
+   * Six words is a hard limit, so every word after the first two is load
+   * bearing and none is filler.
    */
-  headline: ["Moving payroll forward", "(professionally)."],
-  signature: "rama",
+  headline: ["Velocity, Execution, Engineered", "Logic that lasts."],
+  signature: "Rama Aditya",
 } as const;
 
 /** The two lines under the headline, each built only from the source data. */
 export const NOW = {
   current: {
     before: "Currently Software Engineer at ",
-    link: { label: "Klola", href: "https://klola.id" },
+    link: { label: "SDM Resource & Payroll", href: "#" },
     after: ".",
   },
   previous: {
@@ -46,10 +57,15 @@ export const NOW = {
 /**
  * The prose blocks. Each paragraph is the owner's own summary or a plain
  * restatement of it; no claim, scale or outcome is added.
+ *
+ * The first paragraph names the trade and the stack rather than the domain,
+ * because `NOW` above already carries the employer and the 2019 start. The
+ * second keeps the courses, and the closing clause ties them to the same
+ * correctness concern the first paragraph implies.
  */
 export const INTRO = [
-  "I build payroll, HR, and performance software. Mostly on the unglamorous parts right now, the runs, the records, and the audit trail nobody sees until it is wrong.",
-  "Part-time learner. I keep going back to courses and certifications as the tooling moves, and lately mostly around AI and how it fits into systems that already have to be correct.",
+  "I am a software engineer in Jakarta, seven years in. Most of my work is web: React and Next.js on the front end, Node behind, Postgres for the records.",
+  "I keep taking courses as the tooling moves, most recently agentic AI and natural language processing. Some of it lands in the work; some is just curiosity.",
 ] as const;
 
 export const REACH = {
@@ -85,51 +101,67 @@ export const SIDE = {
   ],
 } as const;
 
-/**
- * The second group: courses and programs, newest first. This is the content the
- * owner approved as the "Journey" register; here it takes the card-rail shape.
- */
-export const PRACTICE = {
-  id: "journey",
-  logo: { text: "J", label: "Journey" },
-  title: "Journey",
-  tagline: "Courses and programs, newest first.",
-  meta: { role: "Continuing education", dates: "2018 – 2025" },
-} as const;
-
-export const PRACTICE_ITEMS = [
-  { id: "dibimbing-2025", title: "Agentic AI", caption: "Dibimbing.id · November 2025" },
-  { id: "hacktiv-data-2025", title: "AI for Data Scientist", caption: "Hacktiv8 Indonesia · August 2025" },
-  { id: "hacktiv-web-2025", title: "AI for Web Developer", caption: "Hacktiv8 Indonesia · June 2025" },
-  { id: "aifi-2025", title: "Natural Language Processing", caption: "AI For Indonesia · February 2025" },
-  { id: "dumbways-2021", title: "Fullstack JavaScript Specialist", caption: "Dumbways.id · May 2021" },
-  { id: "hacktiv-react-2021", title: "React and React Native Basic", caption: "Hacktiv8 Indonesia · January 2021" },
-  { id: "bwa-2020", title: "Fullstack Laravel and Vue", caption: "Build With Angga · October 2020" },
-  { id: "bnsp-2019", title: "Multimedia Service", caption: "BNSP · July 2019" },
-  { id: "lspr-2018", title: "Design", caption: "LSPR Radio · May 2018" },
-] as const;
-
-/** The third group: everything that does not fit the two above. */
+/** The second group: everything that does not fit the group above. */
 export const OTHER_WORK = {
   id: "skills",
   logo: { text: "S", label: "Skills" },
   title: "Skills",
-  tagline: "Skills I reach for, day to day.",
+  tagline: "Tools I work with, grouped by what they are for.",
 } as const;
 
-export const SKILLS = [
-  { id: "react", title: "React", caption: "Interface work." },
-  { id: "next", title: "Next.js", caption: "Full stack web." },
-  { id: "ts", title: "TypeScript", caption: "Types on everything." },
-  { id: "node", title: "Node.js", caption: "Services and scripts." },
-  { id: "python", title: "Python", caption: "Data and automation." },
-  { id: "postgres", title: "Postgres", caption: "The records." },
-  { id: "n8n", title: "n8n", caption: "Workflow automation." },
+/**
+ * The tools list, in the owner's own order. Two groups: the stack itself, then
+ * the applications around it. Tool names use their official spelling, because
+ * a skill named "Typescript" on a portfolio reads as a typo to the person
+ * hiring for it.
+ *
+ * This list is rendered as a compact pill grid, not the card rail: a rail of
+ * 24 full-width cards with no images would be a rail of placeholders.
+ */
+export const SKILL_GROUPS = [
+  {
+    id: "tech",
+    label: "Tech",
+    items: [
+      "Claude Code",
+      "Gemini",
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "JavaScript",
+      "Laravel",
+      "PHP Native",
+      "Tailwind CSS",
+      "Python",
+      "Golang",
+      "shadcn/ui",
+      "Bootstrap",
+      "MySQL",
+      "Postgres",
+      "Git",
+      "n8n",
+      "Docker",
+    ],
+  },
+  {
+    id: "apps",
+    label: "Apps",
+    items: [
+      "VS Code",
+      "GitHub",
+      "GitLab",
+      "Supabase",
+      "Dokploy",
+      "Photoshop",
+      "Premiere",
+      "Canva",
+    ],
+  },
 ] as const;
 
 /** Experience, the reference's ruled list. */
 export const EXPERIENCE = [
-  { company: "Klola Indonesia", role: "Software Engineer", dates: "2021 – now" },
+  // { company: "Klola Indonesia", role: "Software Engineer", dates: "2021 – now" },
   { company: "Independent", role: "SaaS founder", dates: "2019 – now" },
   { company: "Dumbways.id", role: "Fullstack JavaScript", dates: "2021" },
   { company: "Build With Angga", role: "Fullstack Laravel and Vue", dates: "2020" },
@@ -141,16 +173,16 @@ export const EXPERIENCE = [
  * no href.
  */
 export const RECOGNITION = [
-  { label: "BNSP Multimedia Service certification", dates: "2019", href: null },
-  { label: "Dumbways Fullstack JavaScript Specialist", dates: "2021", href: null },
-  { label: "Hacktiv8 React and React Native Basic", dates: "2021", href: null },
-  { label: "AI For Indonesia, Natural Language Processing", dates: "2025", href: null },
-  { label: "Hacktiv8 AI for Web Developer", dates: "2025", href: null },
-  { label: "Hacktiv8 AI for Data Scientist", dates: "2025", href: null },
   { label: "Dibimbing Agentic AI", dates: "2025", href: null },
+  { label: "Hacktiv8 AI for Data Scientist", dates: "2025", href: null },
+  { label: "Hacktiv8 AI for Web Developer", dates: "2025", href: null },
+  { label: "AI For Indonesia, Natural Language Processing", dates: "2025", href: null },
+  { label: "Hacktiv8 React and React Native Basic", dates: "2021", href: null },
+  { label: "Dumbways Fullstack JavaScript Specialist", dates: "2021", href: null },
+  { label: "BNSP Multimedia Service certification", dates: "2019", href: null },
 ] as const;
 
 export const FOOTER = {
   signature: "Rama Aditya",
-  copy: "vexl. 2025–2077",
+  copy: "© 2027 vexl.dev",
 } as const;

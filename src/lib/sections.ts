@@ -8,8 +8,7 @@
  */
 export const SECTIONS = [
   { id: "side-work", index: "01", label: "Side work" },
-  { id: "journey", index: "02", label: "Journey" },
-  { id: "skills", index: "03", label: "Skills" },
+  { id: "skills", index: "02", label: "Skills" },
 ] as const;
 
 export type Section = (typeof SECTIONS)[number];

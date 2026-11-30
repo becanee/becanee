@@ -7,7 +7,6 @@ import { BottomNav } from "./_comp/bottom-nav";
 import { ExperienceSection } from "./_comp/experience";
 import { Hero } from "./_comp/hero";
 import { OtherSection } from "./_comp/other-section";
-import { PracticeSection } from "./_comp/practice-section";
 import { RecognitionSection } from "./_comp/recognition";
 import { SideSection } from "./_comp/side-section";
 
@@ -35,7 +34,6 @@ export function Landing() {
             is what hides the cover as it rises, which is the whole trick. */}
         <div className="relative z-10 bg-panel">
           <SideSection />
-          <PracticeSection />
           <OtherSection />
 
           <div className="relative">
