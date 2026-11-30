@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system cloned from aritro.xyz (measured from the live site, not
+ * eyeballed). Two full palettes, swapped by the `.dark` class, and one accent
+ * used only on hover and links.
+ *
+ * The values below are the reference's own tokens, renamed to this project's
+ * conventions where it matters but kept numerically identical so the page
+ * matches to the pixel.
+ */
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
+  --font-display: var(--font-instrument-serif);
+  /* Tailwind only generates a `font-*` utility for known font sub-names; a
+     bespoke key like `--font-signature` compiles to nothing. The hand script
+     therefore rides the recognized `--font-serif` slot, and `.font-serif` is
+     the handwriting face on this page. */
+  --font-serif: var(--font-borel);
+  --font-mono: var(--font-mono-stack);
+
+  --color-bg: var(--bg);
+  --color-heading: var(--heading);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-ghost: var(--ghost);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-card: var(--card);
+  --color-panel: var(--panel);
+  --color-btn: var(--btn-bg);
+  --color-btn-hover: var(--btn-bg-hover);
+  --color-accent: var(--accent);
+  --color-signature: var(--signature);
+  --color-image-border: var(--image-border);
+
+  /* shadcn primitives map onto the same palette so the generated components
+     in this repo inherit the cloned theme instead of a second one. */
+  --color-background: var(--bg);
+  --color-foreground: var(--heading);
+  --color-card-foreground: var(--heading);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--heading);
+  --color-primary: var(--heading);
+  --color-primary-foreground: var(--bg);
+  --color-secondary: var(--btn-bg);
+  --color-secondary-foreground: var(--heading);
+  --color-muted-foreground: var(--faint);
+  --color-border: var(--border);
+  --color-input: var(--border-strong);
+  --color-ring: var(--accent);
+  --color-destructive: #ef4444;
+  --color-accent-foreground: var(--heading);
+  --color-sidebar: var(--card);
+  --color-sidebar-foreground: var(--heading);
+  --color-sidebar-border: var(--border);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1rem;
+
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* Light: the reference's `:root` block, verbatim. */
+:root {
+  --bg: #fff;
+  --bg-primary: #fff;
+  --bg-hover: #f5f5f5;
+  --card: #fff;
+  --panel: #fff;
+  --heading: #272d36;
+  --text: #525252;
+  --text-secondary: #666;
+  --muted: #777;
+  --faint: #999;
+  --ghost: silver;
+  --border: #ebeaea;
+  --border-strong: #d4d4d4;
+  --image-border: #00000014;
+  --btn-bg: #ececee;
+  --btn-bg-hover: #e0e0e2;
+  --accent: #007aff;
+  --signature: #333;
+  --selection: #c93aff;
+  --nav-bg: #ffffffb8;
+  --nav-border: #00000014;
+  --nav-shadow: 0 8px 30px #0000001f;
+  --scrim: #ffffff8c;
+  --radius: 1rem;
+  color-scheme: light;
+}
+
+/* Dark: the reference's `.dark` block, verbatim. */
+.dark {
+  --bg: #050505;
+  --bg-primary: #050505;
+  --bg-hover: #1a1a1c;
+  --card: #191919;
+  --panel: #0f0f0f;
+  --heading: #f0f0f1;
+  --text: #b4b4bb;
+  --text-secondary: #a0a0a8;
+  --muted: #9a9aa2;
+  --faint: #6f6f78;
+  --ghost: #3f3f47;
+  --border: #232327;
+  --border-strong: #34343b;
+  --image-border: #ffffff14;
+  --btn-bg: #1d1d21;
+  --btn-bg-hover: #29292f;
+  --accent: #4f9dff;
+  --signature: #e6e6e8;
+  --selection: #c93aff;
+  --nav-bg: #121215b8;
+  --nav-border: #ffffff1a;
+  --nav-shadow: 0 8px 30px #00000080;
+  --scrim: #08080aa8;
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--heading);
+    font-optical-sizing: auto;
+    transition:
+      background-color 0.35s,
+      color 0.35s;
+  }
+
+  /* The reference hides the scrollbar entirely; the page is meant to read as a
+     sheet. Lenis still gives it momentum. */
+  * {
+    scrollbar-width: none;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: #fff;
+  }
+
+  /* R-39: pointer affordance once, in the base layer. */
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+/*
+ * The reference's one layout rule: a 600px column, centred, with a 20px gutter
+ * that becomes 40px from lg. Used by the hero and every text block.
+ */
+@utility col-measure {
+  margin-inline: auto;
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  flex-direction: column;
+  padding-inline: 1.25rem;
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/*
+ * The card rail's edge padding. `calc(50vw - 512px)` makes the first card's
+ * left edge line up with the 1024px card's edge, so the rail starts flush with
+ * the measure on wide screens and falls back to a 6vw gutter on narrow ones.
+ */
+@utility rail-inset {
+  padding-inline: max(6vw, calc(50vw - 512px));
+  scroll-padding-inline: max(6vw, calc(50vw - 512px));
+}
