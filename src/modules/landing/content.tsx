@@ -44,7 +44,7 @@ export const IDENTITY = {
 export const NOW = {
   current: {
     before: "Currently Software Engineer at ",
-    link: { label: "SDM Resource & Payroll", href: "#" },
+    link: { label: "SDM Resource & Payroll", href: "#!" },
     after: ".",
   },
   previous: {
@@ -85,19 +85,60 @@ export const HERO_ACTIONS = {
 } as const;
 
 /**
- * The first group: work done alongside the job. Each card is a labelled
- * placeholder because there is no screenshot and no public case study for it.
+ * The first group: work done alongside the job.
+ *
+ * The two TSEL demos are real builds with a live URL and a screenshot, so they
+ * carry both. The cards are wide and shallow (16:10 at 1024px), and the
+ * screenshots are 1920x916 app captures, so the rail crops them to the top of
+ * the window, where the header and the first row of data are, rather than
+ * squashing the whole page into a band nobody can read.
+ *
+ * `linkLabel` is per card because "Read case study" would be wrong here: there
+ * is no case study, there is a demo to open.
  */
 export const SIDE = {
   id: "side-work",
   logo: { text: "W", label: "Side work" },
   title: "Side work",
   tagline: "Things built and run outside the job.",
-  meta: { role: "Built and maintained", dates: "2019 – now" },
+  meta: { role: "Built and maintained", dates: "latest" },
   items: [
-    { id: "saas", title: "SaaS builds", caption: "Small products built and run end to end." },
-    { id: "automation", title: "Automation", caption: "Wiring workflows together with n8n and scripts." },
-    { id: "tools", title: "Internal tools", caption: "Small apps made for one job, used daily." },
+    {
+      id: "tsel-mobile",
+      title: "TSEL Mobile Intelligent",
+      caption:
+        "Network operations dashboard for Telkomsel. Live 2G, 4G and 5G traffic, network health and revenue, refreshing every two seconds.",
+      image: {
+        src: "/works/tsel-mobile-intelligent.png",
+        alt: "Telkomsel FMC mobile intelligence dashboard showing network traffic distribution, subscriber and revenue tiles, and top regions",
+        width: 1920,
+        height: 916,
+        position: "left top",
+      },
+      href: "https://demo-tsel-mobile.vexl.dev",
+      linkLabel: "Open demo",
+    },
+    {
+      id: "tsel-ftth",
+      title: "TSEL FTTH Intelligent",
+      caption:
+        "Order validation gateway for Telkomsel fibre. Checks six backend services in parallel, from KTP eID to blacklist, before an order is accepted.",
+      image: {
+        src: "/works/tsel-ftth-intelligent.png",
+        alt: "Telkomsel FMC FTTH API async demo validating a customer across six backend services in parallel",
+        width: 1920,
+        height: 913,
+        position: "left top",
+      },
+      href: "https://demo-tsel-ftth.vexl.dev",
+      linkLabel: "Open demo",
+    },
+    {
+      id: "next-build",
+      title: "Next build",
+      caption:
+        "Something is being sketched out. The card goes up when the demo does.",
+    },
   ],
 } as const;
 

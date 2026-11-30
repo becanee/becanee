@@ -393,14 +393,14 @@ export function Hero() {
                         className="inline-block"
                       >
                         {unit.href ? (
-                          <a
-                            href={unit.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <span
+                            // href={unit.href}
+                            // target="_blank"
+                            // rel="noopener noreferrer"
                             className="text-heading underline decoration-dotted underline-offset-2 transition-colors hover:text-accent"
                           >
                             {unit.text}
-                          </a>
+                          </span>
                         ) : (
                           unit.text
                         )}

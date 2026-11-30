@@ -9,9 +9,21 @@ export type RailCard = {
   id: string;
   title: string;
   caption?: string;
-  /** A real image, if one exists. Cards without it show a labelled placeholder. */
-  image?: { src: string; alt: string; width: number; height: number };
+  /**
+   * A real image, if one exists. Cards without it show a labelled placeholder.
+   * `position` is the CSS object-position; a wide screenshot in a 16:10 box is
+   * cropped, and the left edge is where a dashboard's navigation lives.
+   */
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    position?: string;
+  };
   href?: string;
+  /** Text on the call to action. Defaults to "Read case study". */
+  linkLabel?: string;
 };
 
 /**
@@ -80,7 +92,8 @@ function CardInner({ card }: { card: RailCard }) {
           width={card.image.width}
           height={card.image.height}
           sizes="(min-width: 1024px) 1024px, 88vw"
-          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          style={{ objectPosition: card.image.position ?? "top" }}
           onError={() => setFailed(true)}
         />
       ) : (
@@ -93,7 +106,7 @@ function CardInner({ card }: { card: RailCard }) {
 
       {showImage ? (
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-black backdrop-blur-sm">
-          Case study
+          {card.linkLabel === "Open demo" ? "Demo" : "Case study"}
         </span>
       ) : null}
 
@@ -123,7 +136,7 @@ function CardInner({ card }: { card: RailCard }) {
               showImage ? "text-white/85" : "text-muted",
             ].join(" ")}
           >
-            Read case study
+            {card.linkLabel ?? "Read case study"}
             <span className="transition-transform duration-200 group-hover:translate-x-0.5">
               <svg
                 width="12"
@@ -148,6 +161,8 @@ function CardInner({ card }: { card: RailCard }) {
   return card.href ? (
     <a
       href={card.href}
+      target="_blank"
+      rel="noopener noreferrer"
       className="group relative block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       {body}

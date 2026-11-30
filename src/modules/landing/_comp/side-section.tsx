@@ -13,6 +13,8 @@ export function SideSection() {
     id: item.id,
     title: item.title,
     caption: item.caption,
+    image: "image" in item ? item.image : undefined,    href: "href" in item ? item.href : undefined,
+    linkLabel: "linkLabel" in item ? item.linkLabel : undefined,
   }));
 
   return (
