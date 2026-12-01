@@ -118,6 +118,21 @@ export const SIDE = {
   meta: { role: "Built and maintained", dates: "latest" },
   items: [
     {
+      id: "vexl-api",
+      title: "Vexl API",
+      caption:
+        "The Unified API Platform for Modern Builders",
+      image: {
+        src: "/works/vexl-api.png",
+        alt: "Power your web apps, mobile clients, and automated workflows through a single endpoint. Predictable versioning and zero key management — built so you can focus on code, not configuration.",
+        width: 1920,
+        height: 916,
+        position: "left top",
+      },
+      href: "https://api.vexl.dev",
+      linkLabel: "Open Website",
+    },
+    {
       id: "tsel-mobile",
       title: "TSEL Mobile Intelligent",
       caption:
