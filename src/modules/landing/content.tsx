@@ -130,7 +130,7 @@ export const SIDE = {
         position: "left top",
       },
       href: "https://api.vexl.dev",
-      linkLabel: "Open Website",
+      linkLabel: "Open website",
     },
     {
       id: "tsel-mobile",
